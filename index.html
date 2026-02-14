@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Deletion & Data Retention | AI AnesthesiaAssist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a73e8;
+            margin-bottom: 10px;
+        }
+
+        .last-updated {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #1a73e8;
+            margin-top: 30px;
+        }
+
+        h3 {
+            margin-top: 20px;
+            color: #444;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .step {
+            background-color: #f1f3f6;
+            padding: 15px;
+            border-left: 4px solid #1a73e8;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Account Deletion & Data Retention</h1>
+    <div class="last-updated">Last Updated: February 14, 2026</div>
+
+    <p>
+        Currently, AI AnesthesiaAssist does not provide an automated 
+        "Delete Account" button within the user interface. 
+        This is a deliberate design choice due to the high sensitivity 
+        of clinical data and legal obligations associated with medical records.
+    </p>
+
+    <h2>1. Why Manual Deletion?</h2>
+
+    <p>
+        In a perioperative environment, the data captured by AI AnesthesiaAssist 
+        (vitals, anesthesia plans, surgical outcomes) may constitute a legal medical record.
+    </p>
+
+    <ul>
+        <li>
+            <strong>Legal Retention Obligations:</strong> Most jurisdictions require surgical 
+            records to be preserved for a minimum period (e.g., 7–10 years). 
+            Automated deletion could result in accidental destruction of legally required documentation.
+        </li>
+
+        <li>
+            <strong>Research Continuity:</strong> If data contributes to research, audits, 
+            or hospital-wide reporting, anonymization may be required instead of full deletion 
+            to preserve statistical integrity while protecting identity.
+        </li>
+    </ul>
+
+    <h2>2. Technical Steps for Account Deactivation</h2>
+
+    <h3>Step A: Local Data Purge (User Action)</h3>
+
+    <div class="step">
+        <strong>Logout:</strong> Logging out clears session tokens and local encryption 
+        keys stored in EncryptedSharedPreferences.
+    </div>
+
+    <div class="step">
+        <strong>Clear App Data:</strong> Through Android Settings → Apps → 
+        AI AnesthesiaAssist → Storage → Clear Data.  
+        This removes cached SQLite (Room) records from internal storage.
+    </div>
+
+    <h3>Step B: Server-Side Request (Institutional Action)</h3>
+
+    <div class="step">
+        <strong>Contact Hospital IT/Compliance:</strong> Submit a formal data removal 
+        or deactivation request to your institution’s designated data officer.
+    </div>
+
+    <div class="step">
+        <strong>Account Deactivation:</strong> Backend administrators will mark 
+        <code>doctor_id</code> as <code>is_active = 0</code> to prevent further access.
+    </div>
+
+    <div class="step">
+        <strong>Data Scrubbing or Anonymization:</strong> Based on institutional policy:
+        <ul>
+            <li><strong>Delete:</strong> Permanently remove records from doctors and related tables.</li>
+            <li><strong>Anonymize:</strong> Remove personally identifiable information (PII) 
+            while retaining clinical case data for audit or compliance purposes.</li>
+        </ul>
+    </div>
+
+    <h2>3. Support</h2>
+
+    <p>
+        For more information regarding your institution’s specific data retention 
+        policy, please consult your Hospital Clinical Governance or IT Compliance manual.
+    </p>
+
+    <footer>
+        © 2026 AI AnesthesiaAssist. All Rights Reserved.
+    </footer>
+
+</div>
+
+</body>
+</html>
